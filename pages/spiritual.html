@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LifeOS – Spiritualité</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/spiritual.css">
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/icons.js"></script>
+<script src="../assets/js/theme.js"></script>
+</head>
+<body data-page="spiritual">
+<div class="app">
+<aside>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>LifeOS</div>
+  <nav id="nav"></nav>
+  <div class="foot"><span class="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Paramètres</span><button type="button" id="theme" aria-label="Changer de thème"></button></div>
+</aside>
+<main>
+  <div class="head"><div><h1>Spiritualité</h1><p class="sub">Cultive ta foi, un jour à la fois.</p></div></div>
+  <div class="stats">
+    <div class="card stat"><div class="ic g1" id="prIcon"></div><div><small>Prières</small><b id="prCount">0/5</b><em>Aujourd'hui</em></div></div>
+    <div class="card stat"><div class="ic g2" id="qrIcon"></div><div><small>Lecture du Coran</small><b id="qrCount">0</b><em>Pages aujourd'hui</em></div></div>
+    <div class="card stat"><div class="ic g3" id="goIcon"></div><div><small>Objectifs</small><b id="goCount">0/0</b><em>Accomplis</em></div></div>
+  </div>
+  <div class="grid">
+    <div class="col">
+      <section class="card">
+        <h2>Mes prières <span id="prCity" class="meta"></span></h2>
+        <p class="meta" id="prDate"></p>
+        <div id="prList"></div>
+        <div class="bar"><i id="prBar"></i></div>
+        <p class="meta" id="prInfo"></p>
+      </section>
+      <section class="card">
+        <h2>Lecture du Coran</h2>
+        <div class="quran-counter"><div><b id="qrTotal">0</b><div class="meta">Pages lues aujourd'hui</div></div><div class="counter-actions"><button class="mini" id="qrMinus" type="button" aria-label="Retirer une page">−</button><button class="btn" id="qrPlus" type="button">+1 page</button></div></div>
+        <p class="meta">Total enregistré : <span id="qrAll">0</span> pages</p>
+      </section>
+    </div>
+    <div class="col">
+      <section class="card">
+        <h2>Mes objectifs spirituels <button type="button" id="addGoal">+ Ajouter</button></h2>
+        <div id="goList"></div>
+      </section>
+      <section class="card">
+        <h2>Un verset du Coran</h2>
+        <div id="verse" aria-live="polite">
+          <p id="verseAr" class="verse-ar" lang="ar" dir="rtl"></p>
+          <p id="verseFr" class="verse-fr"></p>
+          <p id="verseRef" class="meta"></p>
+          <p id="verseStatus" class="meta">Chargement du verset…</p>
+        </div>
+        <p class="meta">Source : <a href="https://alquran.cloud/" target="_blank" rel="noopener noreferrer">Al Quran Cloud</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+</div>
+<dialog id="goalDialog" aria-labelledby="goalTitle"><form id="goalForm">
+  <h2 id="goalTitle">Nouvel objectif</h2>
+  <label>Objectif<input id="goalText" maxlength="120" required autocomplete="off"></label>
+  <div class="acts"><button type="button" class="ghost danger" id="goalDelete" hidden>Supprimer</button><span class="sp"></span><button type="button" class="ghost" id="goalCancel">Annuler</button><button type="submit" class="btn">Enregistrer</button></div>
+</form></dialog>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/spiritual.js"></script>
+</body>
+</html>
