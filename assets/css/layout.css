@@ -25,7 +25,7 @@ h1{margin:0;font-size:22px;font-weight:700}
 .g1{background:var(--pri-soft);color:var(--pri)}.g2{background:var(--blue-soft);color:var(--blue)}.g3{background:#e6f5ee;color:#3a9a6e}
 .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}
 .col{display:flex;flex-direction:column;gap:16px;min-width:0}
-@media (max-width:900px){.app{grid-template-columns:1fr}aside{display:none}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}aside .logo{margin-bottom:12px}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}nav a{padding:8px;font-size:12px}.foot{margin-top:8px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
 /* Bouton de thème (pied de la barre latérale) */
 #theme{border:0;background:none;color:var(--mute);width:30px;height:30px;border-radius:8px;display:grid;place-items:center;cursor:pointer;padding:0}
 #theme:hover{background:var(--pri-soft);color:var(--pri)}
