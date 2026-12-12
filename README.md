@@ -4,7 +4,7 @@ One platform, all your goals. A personal dashboard built around five pillars, in
 
 ## Run locally
 
-Open `index.html` in your browser.
+Serve the repository with a local HTTP server (for example, `python3 -m http.server 8000`), then open `http://localhost:8000`.
 
 ## Project structure
 
@@ -12,20 +12,24 @@ Open `index.html` in your browser.
 front-end-project/
 ├── index.html                  # Welcome page
 ├── pages/
-│   └── personal-growth.html
+│   ├── personal-growth.html
+│   └── reading.html
 ├── assets/
 │   ├── css/
 │   │   ├── tokens.css          # colors, dark/light variables, base
 │   │   ├── layout.css          # sidebar, header, stat cards, grid
 │   │   ├── components.css      # buttons, dialogs
 │   │   ├── personal-growth.css # page-specific styles
+│   │   ├── reading.css         # reading page styles
 │   │   └── welcome.css         # splash screen
 │   ├── js/
 │   │   ├── storage.js          # localStorage helper
 │   │   ├── icons.js            # SVG icon set
 │   │   ├── theme.js            # dark / light toggle
 │   │   ├── nav.js              # sidebar menu
-│   │   └── personal-growth.js  # goals, habits, weekly review, progress
+│   │   ├── personal-growth.js  # goals, habits, weekly review, progress
+│   │   ├── utils.js            # DOM, local date, escaping
+│   │   └── reading.js          # library, goals, journal
 │   └── img/
 │       └── favicon.svg
 ├── .gitignore
@@ -45,5 +49,5 @@ front-end-project/
 - [x] Dark / light theme
 - [ ] Productivity & Education
 - [ ] Health & Wellness
-- [ ] Reading & Entertainment
+- [x] Reading & Entertainment
 - [ ] Spiritual Life
