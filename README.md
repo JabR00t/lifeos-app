@@ -9,7 +9,7 @@ Serve the repository with a local HTTP server (for example, `python3 -m http.ser
 ## Project structure
 
 ```text
-front-end-project/
+lifeos-app/
 ├── index.html                  # Welcome page
 ├── pages/
 │   ├── personal-growth.html
