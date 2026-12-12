@@ -28,7 +28,7 @@ dialog output{color:var(--ink);float:right}
 .ring span{width:66px;height:66px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:700;font-size:16px}
 .empty{color:var(--mute);font-size:12.5px;margin:6px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.chip{border:0;border-radius:99px;padding:5px 12px;font:600 12px inherit;font-family:inherit;background:none;color:var(--mute);cursor:pointer}
+.chip{border:0;border-radius:99px;padding:5px 12px;font:inherit;font-size:12px;font-weight:600;background:none;color:var(--mute);cursor:pointer}
 .chip.on{background:var(--pri-soft);color:var(--pri)}
 .tag{display:inline-block;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:600;white-space:nowrap}
 .tag.done{background:var(--pri-soft);color:var(--pri)}
