@@ -5,7 +5,7 @@ var NAV=[
   ['book','Productivité & Études','#','productivity'],
   ['heart','Santé & Bien-être','#','health'],
   ['read','Lecture & Loisirs','reading.html','reading'],
-  ['mosque','Spiritualité','#','spiritual'],
+  ['mosque','Spiritualité','spiritual.html','spiritual'],
   ['sprout','Développement personnel','personal-growth.html','growth']
 ];
 document.getElementById('nav').innerHTML=NAV.map(function(n){

@@ -13,7 +13,8 @@ lifeos-app/
 ├── index.html                  # Welcome page
 ├── pages/
 │   ├── personal-growth.html
-│   └── reading.html
+│   ├── reading.html
+│   └── spiritual.html
 ├── assets/
 │   ├── css/
 │   │   ├── tokens.css          # colors, dark/light variables, base
@@ -21,6 +22,7 @@ lifeos-app/
 │   │   ├── components.css      # buttons, dialogs
 │   │   ├── personal-growth.css # page-specific styles
 │   │   ├── reading.css         # reading page styles
+│   │   ├── spiritual.css       # spiritual page styles
 │   │   └── welcome.css         # splash screen
 │   ├── js/
 │   │   ├── storage.js          # localStorage helper
@@ -29,7 +31,8 @@ lifeos-app/
 │   │   ├── nav.js              # sidebar menu
 │   │   ├── personal-growth.js  # goals, habits, weekly review, progress
 │   │   ├── utils.js            # DOM, local date, escaping
-│   │   └── reading.js          # library, goals, journal
+│   │   ├── reading.js          # library, goals, journal
+│   │   └── spiritual.js        # prayers, Quran, spiritual goals
 │   └── img/
 │       └── favicon.svg
 ├── .gitignore
@@ -50,4 +53,4 @@ lifeos-app/
 - [ ] Productivity & Education
 - [ ] Health & Wellness
 - [x] Reading & Entertainment
-- [ ] Spiritual Life
+- [x] Spiritual Life (static dated Casablanca prayer times; verse requires internet)
