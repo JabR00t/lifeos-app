@@ -10,6 +10,19 @@ function save(){Store.setJSON(KEY,S)}
 var S=load()||seed();
 function find(id){return S.books.filter(function(b){return b.id==id})[0]}
 function hue(t){var h=0,i;for(i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))%360;return h}
+/* Couvertures : ISBN saisi ou édition indicative des livres d'exemple.
+   Seul l'ISBN est transmis à Open Library, jamais les notes ou la progression. */
+var SAMPLE_ISBN={'Atomic Habits|James Clear':'9780735211292','Le pouvoir du moment présent|Eckhart Tolle':'9782920987463','Dune|Frank Herbert':'9780441172719','Sapiens|Yuval Noah Harari':'9780062316097'};
+function cleanISBN(value){var n=String(value||'').replace(/[\s-]/g,'').toUpperCase();return /^(?:\d{13}|\d{9}[\dX])$/.test(n)?n:''}
+function bookISBN(b){return cleanISBN(Object.prototype.hasOwnProperty.call(b,'isbn')?b.isbn:SAMPLE_ISBN[b.t+'|'+b.a])}
+function coverMarkup(b){var isbn=bookISBN(b);
+ return '<div class="cv" style="--book:hsl('+hue(b.t)+',32%,34%)"><span class="cover-fallback" aria-hidden="true">'+esc(b.t)+'<small>'+esc(b.a||'')+'</small></span>'+(isbn?'<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-cover="'+isbn+'">':'')+'</div>'}
+function loadCovers(){document.querySelectorAll('#bkL img[data-cover]').forEach(function(img){
+ img.onload=function(){if(img.naturalWidth>1)img.classList.add('ready')};
+ img.onerror=function(){img.classList.remove('ready')};
+ img.src='https://covers.openlibrary.org/b/isbn/'+img.dataset.cover+'-M.jpg?default=false';
+})}
+
 /* Garde le statut, la page et la date de fin cohérents */
 function norm(b){if(b.n>0)b.c=Math.min(b.c,b.n);
  if(b.s==='done'){if(b.n>0)b.c=b.n;if(!b.f)b.f=dk()}
@@ -19,10 +32,11 @@ function norm(b){if(b.n>0)b.c=Math.min(b.c,b.n);
 function renderBooks(){
  var l=S.books.filter(function(b){return F==='all'||b.s===F}).sort(function(a,b){return ORD[a.s]-ORD[b.s]||a.id-b.id});
  $('bkL').innerHTML=l.length?l.map(function(b){var p=b.n>0?Math.round(b.c/b.n*100):0;
-  return '<div class="bk" tabindex="0" role="button" data-id="'+b.id+'" aria-label="Modifier '+esc(b.t)+'"><div class="cv" style="background:hsl('+hue(b.t)+',45%,45%)">'+esc(b.t.charAt(0).toUpperCase())+'</div>'
+  return '<div class="bk" tabindex="0" role="button" data-id="'+b.id+'" aria-label="Modifier '+esc(b.t)+'">'+coverMarkup(b)+''
   +'<div class="t"><b>'+esc(b.t)+'</b><span class="a">'+esc(b.a||'Auteur inconnu')+'</span>'+(b.n>0&&b.s!=='todo'?'<div class="bar"><i style="width:'+p+'%"></i></div>':'')+'</div>'
   +'<div class="side"><span class="tag '+b.s+'">'+ST[b.s]+'</span>'+(b.n>0&&b.s!=='todo'?'<span>'+b.c+'/'+b.n+' p.</span>':'')+(b.s!=='done'?'<button type="button" class="go" data-add="10" aria-label="Ajouter 10 pages : '+esc(b.t)+'">+10 p.</button>':'')+'</div></div>'}).join('')
   :'<p class="empty">Aucun livre ici. Clique sur « + Ajouter ».</p>';
+ loadCovers();
  document.querySelectorAll('#bkF .chip').forEach(function(c){var on=c.dataset.f===F;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});
  refresh()}
 $('bkF').onclick=function(e){var c=e.target.closest('.chip');if(!c)return;F=c.dataset.f;renderBooks()};
@@ -37,14 +51,16 @@ function addPages(id,n){var b=find(id);if(!b)return;var before=b.c;
 var dlg=$('dlgB'),editing=null,delArmed=false;
 function openBook(id){var b=id?find(id):null;editing=b?b.id:null;delArmed=false;
  $('bTt').textContent=b?'Modifier le livre':'Nouveau livre';
- $('fT').value=b?b.t:'';$('fA').value=b?b.a:'';$('fN').value=b?b.n:'';$('fC').value=b?b.c:0;$('fS').value=b?b.s:'todo';
+ $('fT').value=b?b.t:'';$('fA').value=b?b.a:'';$('fISBN').value=b?bookISBN(b):'';$('fISBN').setCustomValidity('');$('fN').value=b?b.n:'';$('fC').value=b?b.c:0;$('fS').value=b?b.s:'todo';
  $('fDel').hidden=!b;$('fDel').textContent='Supprimer';dlg.showModal()}
 $('addB').onclick=function(){openBook(null)};
 dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
 $('fDel').onclick=function(){if(!delArmed){delArmed=true;this.textContent='Confirmer ?';return}
  S.books=S.books.filter(function(b){return b.id!==editing});save();dlg.close();renderBooks();renderGoals()};
+$('fISBN').oninput=function(){this.setCustomValidity('')};
 $('bf').onsubmit=function(e){e.preventDefault();var t=$('fT').value.trim();if(!t)return;
- var d={t:t,a:$('fA').value.trim(),n:Math.max(0,parseInt($('fN').value,10)||0),c:Math.max(0,parseInt($('fC').value,10)||0),s:$('fS').value};
+ var isbn=cleanISBN($('fISBN').value);if($('fISBN').value.trim()&&!isbn){$('fISBN').setCustomValidity('Saisis un ISBN à 10 ou 13 caractères.');$('fISBN').reportValidity();return}
+ var d={isbn:isbn,t:t,a:$('fA').value.trim(),n:Math.max(0,parseInt($('fN').value,10)||0),c:Math.max(0,parseInt($('fC').value,10)||0),s:$('fS').value};
  if(d.s==='todo')d.c=0;
  if(editing){Object.assign(find(editing),d);norm(find(editing))}else{d.id=S.nid++;norm(d);S.books.push(d)}
  save();dlg.close();renderBooks();renderGoals()};

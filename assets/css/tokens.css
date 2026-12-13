@@ -1,6 +1,26 @@
-/* Variables de couleurs (thème clair, sombre auto, sombre/clair manuel) + base */
-:root{--bg:#e9eefa;--card:#fff;--ink:#1b2a3a;--mute:#7a8797;--line:#e7ecf3;--pri:#2f7d6b;--pri-soft:#e3f3ee;--blue:#5b8def;--blue-soft:#eaf1ff;--amber:#f2a25c;--track:#e8edf4;--side:#fbfcff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1622;--card:#182231;--ink:#e8eef6;--mute:#93a1b3;--line:#263346;--pri:#4fb59d;--pri-soft:#1b3a35;--blue:#7aa5ff;--blue-soft:#1d2b46;--track:#26344a;--side:#141d2b;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1622;--card:#182231;--ink:#e8eef6;--mute:#93a1b3;--line:#263346;--pri:#4fb59d;--pri-soft:#1b3a35;--blue:#7aa5ff;--blue-soft:#1d2b46;--track:#26344a;--side:#141d2b;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+/* LifeOS — carnet : couleurs, typographie et thème. */
+:root{
+  --bg:#f5f1e8;--card:#faf7ef;--ink:#272c28;--mute:#646961;--line:#d7d1c4;
+  --pri:#9c4935;--pri-soft:#efe0d5;--action-text:#fff;
+  --blue:#385e77;--blue-soft:#e1e9eb;--amber:#947237;--track:#e4ded2;--side:#ebe6da;
+  --serif:"Fraunces",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151922;--card:#1d2330;--ink:#e9edf7;--mute:#a5afc2;--line:#343d4d;
+  --pri:#a9baff;--pri-soft:#293551;--action-text:#151922;
+  --blue:#77c6b3;--blue-soft:#233e40;--amber:#d5b17a;--track:#303949;--side:#10141c;color-scheme:dark
+}}
+:root[data-theme="dark"]{
+  --bg:#151922;--card:#1d2330;--ink:#e9edf7;--mute:#a5afc2;--line:#343d4d;
+  --pri:#a9baff;--pri-soft:#293551;--action-text:#151922;
+  --blue:#77c6b3;--blue-soft:#233e40;--amber:#d5b17a;--track:#303949;--side:#10141c;color-scheme:dark
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+button,input,select,textarea{font:inherit}
+button{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+::selection{background:var(--pri-soft);color:var(--ink)}

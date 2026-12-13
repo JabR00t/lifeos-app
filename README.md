@@ -39,6 +39,10 @@ lifeos-app/
 └── README.md
 ```
 
+## Visual design and covers
+
+LifeOS uses an editorial paper-and-ink theme, with Fraunces and Instrument Sans (system fallbacks). Optional ISBNs load covers from Open Library; example books use reference editions. If a cover is missing or offline, a typographic cover remains. The cover service receives the ISBN and normal connection metadata, not reading notes or progress. Reading data stays in localStorage.
+
 ## Adding a new page
 
 1. Copy `pages/personal-growth.html` and set `<body data-page="...">`.

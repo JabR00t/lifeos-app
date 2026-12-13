@@ -2,15 +2,18 @@
 .prayer-row,.sp-goal{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .prayer-row:first-child,.sp-goal:first-child{border-top:0}
 .prayer-row label,.sp-goal label{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer;font-size:13px;font-weight:600;overflow-wrap:anywhere}
-.prayer-row input,.sp-goal input{width:18px;height:18px;accent-color:var(--pri);margin:0;flex:none;cursor:pointer}
+.prayer-row input,.sp-goal input{width:18px;height:18px;accent-color:var(--blue);margin:0;flex:none;cursor:pointer}
 .prayer-row time{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .sp-goal label span{min-width:0}
 .sp-goal input:checked+span{text-decoration:line-through;color:var(--mute)}
 .quran-counter{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.quran-counter b{font-size:32px;font-weight:700;color:var(--pri);font-variant-numeric:tabular-nums}
+.quran-counter b{font:500 42px var(--serif);color:var(--blue);font-variant-numeric:tabular-nums}
 .counter-actions{display:flex;align-items:center;gap:8px}
 .counter-actions button:disabled{opacity:.45;cursor:default}
 .verse-ar{font-family:"Traditional Arabic",Tahoma,serif;font-size:26px;line-height:1.9;margin:8px 0 14px;overflow-wrap:anywhere}
 .verse-ar:empty,.verse-fr:empty,#verseRef:empty,#verseStatus:empty{display:none}
 .verse-fr{font-size:14px;line-height:1.7;overflow-wrap:anywhere}
 #verse a,section.card a{color:var(--pri)}
+
+.verse-ar{border-left:2px solid var(--blue);padding:12px 14px;background:var(--card)}
+.verse-fr{font-family:var(--serif);font-size:17px}
