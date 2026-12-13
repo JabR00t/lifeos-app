@@ -15,7 +15,8 @@ lifeos-app/
 │   ├── personal-growth.html
 │   ├── reading.html
 │   ├── spiritual.html
-│   └── health.html
+│   ├── health.html
+│   └── productivity.html
 ├── assets/
 │   ├── css/
 │   │   ├── tokens.css          # colors, dark/light variables, base
@@ -25,6 +26,7 @@ lifeos-app/
 │   │   ├── reading.css         # reading page styles
 │   │   ├── spiritual.css       # spiritual page styles
 │   │   ├── health.css          # health page styles
+│   │   ├── productivity.css    # productivity page styles
 │   │   └── welcome.css         # splash screen
 │   ├── js/
 │   │   ├── storage.js          # localStorage helper
@@ -36,7 +38,8 @@ lifeos-app/
 │   │   ├── reading.js          # library, goals, journal
 │   │   ├── spiritual.js        # prayers, Quran, spiritual goals
 │   │   ├── health.js           # hydration, sleep, activity
-│   │   └── health-tips.js      # daily wellness tips
+│   │   ├── health-tips.js      # daily wellness tips
+│   │   └── productivity.js     # Pomodoro, tasks, calendar and deadlines
 │   └── img/
 │       └── favicon.svg
 ├── .gitignore
@@ -58,7 +61,7 @@ LifeOS uses an editorial paper-and-ink theme, with Fraunces and Instrument Sans 
 - [x] Welcome page
 - [x] Personal Growth (interactive, saved in the browser)
 - [x] Dark / light theme
-- [ ] Productivity & Education
+- [x] Productivity & Education (Pomodoro, tasks, calendar and deadlines)
 - [x] Health & Wellness (manual tracking and daily tips)
 - [x] Reading & Entertainment
 - [x] Spiritual Life (static dated Casablanca prayer times; verse requires internet)
