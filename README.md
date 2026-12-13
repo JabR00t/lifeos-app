@@ -42,7 +42,8 @@ lifeos-app/
 │   │   ├── health.js           # hydration, sleep, activity
 │   │   ├── health-tips.js      # daily wellness tips
 │   │   ├── productivity.js     # Pomodoro, tasks, calendar and deadlines
-│   │   └── settings.js         # appearance, local backups and resets
+│   │   ├── settings.js         # appearance, local backups and resets
+│   │   └── quotes.js           # offline daily French quote
 │   └── img/
 │       └── favicon.svg
 ├── .gitignore
@@ -70,7 +71,7 @@ Settings supports system, light and dark modes, versioned JSON export/import for
 - [x] Dark / light theme
 - [x] Productivity & Education (Pomodoro, tasks, calendar and deadlines)
 - [x] Health & Wellness (manual tracking and daily tips)
-- [x] Reading & Entertainment
+- [x] Reading & Entertainment (daily French quote)
 - [x] Spiritual Life (static dated Casablanca prayer times; verse requires internet)
 
 - [x] Settings (appearance, JSON backup and individual resets)
