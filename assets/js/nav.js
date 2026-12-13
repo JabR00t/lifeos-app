@@ -12,3 +12,7 @@ document.getElementById('nav').innerHTML=NAV.map(function(n){
   var on=n[3]===document.body.dataset.page;
   return '<a href="'+n[2]+'" class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+'>'+ic(n[0])+n[1]+'</a>';
 }).join('');
+
+/* Lien des préférences dans le pied de navigation. */
+var settingsLabel=document.querySelector('aside .foot .set');
+if(settingsLabel){var settingsLink=document.createElement('a');settingsLink.className='set';settingsLink.href='settings.html';settingsLink.innerHTML=settingsLabel.innerHTML;if(document.body.dataset.page==='settings')settingsLink.setAttribute('aria-current','page');settingsLabel.replaceWith(settingsLink)}
