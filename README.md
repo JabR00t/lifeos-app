@@ -10,8 +10,9 @@ Serve the repository with a local HTTP server (for example, `python3 -m http.ser
 
 ```text
 lifeos-app/
-├── index.html                  # Welcome page
+├── index.html                  # Welcome page → Accueil
 ├── pages/
+│   ├── home.html               # read-only overview of saved pillar data
 │   ├── personal-growth.html
 │   ├── reading.html
 │   ├── spiritual.html
@@ -28,6 +29,7 @@ lifeos-app/
 │   │   ├── spiritual.css       # spiritual page styles
 │   │   ├── health.css          # health page styles
 │   │   ├── productivity.css    # productivity page styles
+│   │   ├── home.css            # overview page styles
 │   │   ├── settings.css        # preferences page styles
 │   │   └── welcome.css         # splash screen
 │   ├── js/
@@ -42,6 +44,7 @@ lifeos-app/
 │   │   ├── health.js           # hydration, sleep, activity
 │   │   ├── health-tips.js      # daily wellness tips
 │   │   ├── productivity.js     # Pomodoro, tasks, calendar and deadlines
+│   │   ├── home.js             # read-only overview
 │   │   ├── settings.js         # appearance, local backups and resets
 │   │   └── quotes.js           # offline daily French quote
 │   └── img/
@@ -66,7 +69,7 @@ Settings supports system, light and dark modes, versioned JSON export/import for
 
 ## Roadmap
 
-- [x] Welcome page
+- [x] Welcome page and Accueil dashboard
 - [x] Personal Growth (interactive, saved in the browser)
 - [x] Dark / light theme
 - [x] Productivity & Education (Pomodoro, tasks, calendar and deadlines)

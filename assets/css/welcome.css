@@ -25,3 +25,5 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 :root[data-theme="dark"] .go{color:#151922}
 :root[data-theme="light"] .go{color:#fff}
 @media(max-width:640px){.splash{padding:40px 20px 64px}.pillars{grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;margin:28px 0}.pillars li+li{border-left:0}.pillars li:nth-child(even){border-left:1px solid var(--line)}.pillars li:nth-child(n+3){border-top:1px solid var(--line)}.pillars li:last-child{grid-column:1/-1}.pillars a{padding:15px 6px}.mtn{height:22%}}
+
+.pillars a{min-height:100%;text-align:center;overflow-wrap:anywhere}
