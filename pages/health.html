@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LifeOS – Santé &amp; Bien-être</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/health.css">
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/icons.js"></script>
+<script src="../assets/js/theme.js"></script>
+</head>
+<body data-page="health">
+<div class="app">
+<aside>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>LifeOS</div>
+  <p class="sidebar-label">Mon carnet de vie</p>
+  <nav id="nav"></nav>
+  <div class="foot"><span class="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Paramètres</span><button type="button" id="theme" aria-label="Changer de thème"></button></div>
+</aside>
+<main>
+  <div class="head"><div><span class="eyebrow">Carnet / Équilibre</span><h1>Santé &amp; Bien-être</h1><p class="sub">Observe tes habitudes, à ton rythme.</p></div></div>
+  <div class="stats">
+    <div class="card stat"><div class="ic" id="waterIcon"></div><div><small>Hydratation</small><b id="waterStat">0/8</b><em>Verres aujourd’hui</em></div></div>
+    <div class="card stat"><div class="ic" id="sleepIcon"></div><div><small>Sommeil</small><b id="sleepStat">—</b><em>Dernière nuit</em></div></div>
+    <div class="card stat"><div class="ic" id="sportIcon"></div><div><small>Activité</small><b id="sportStat">0</b><em>Minutes sur 7 jours</em></div></div>
+  </div>
+  <div class="grid health-grid">
+    <div class="col">
+      <section class="card">
+        <h2>Hydratation <span class="meta">Aujourd’hui</span></h2>
+        <div class="water-header"><div><strong id="waterCount" class="health-number">0</strong><span class="meta"> / <span id="waterTarget">8</span> verres</span></div><div class="health-step"><button type="button" class="mini" id="waterMinus" aria-label="Retirer un verre">−</button><button type="button" class="btn" id="waterPlus">+1 verre</button></div></div>
+        <div class="glass-grid" id="glasses" aria-label="Verres d’eau enregistrés"></div>
+        <div class="bar"><i id="waterBar"></i></div>
+        <div class="health-target"><span class="meta">Objectif personnel</span><button type="button" class="mini" id="targetMinus" aria-label="Diminuer l’objectif">−</button><output id="targetValue">8</output><button type="button" class="mini" id="targetPlus" aria-label="Augmenter l’objectif">+</button></div>
+        <p class="meta">Un repère personnel, pas une recommandation médicale.</p>
+      </section>
+      <section class="card">
+        <h2>Sommeil <span class="meta">Dernière nuit</span></h2>
+        <div class="sleep-entry"><div><strong class="health-number" id="sleepHours">—</strong><div class="meta">Durée estimée</div></div><div class="health-step"><button type="button" class="mini" id="sleepMinus" aria-label="Retirer 30 minutes">−</button><button type="button" class="mini" id="sleepPlus" aria-label="Ajouter 30 minutes">+</button><button type="button" class="ghost" id="sleepClear">Effacer</button></div></div>
+        <label class="quality-label" for="sleepQuality">Qualité ressentie</label>
+        <select id="sleepQuality"><option value="">Non renseignée</option><option value="poor">Mauvaise</option><option value="fair">Moyenne</option><option value="good">Bonne</option><option value="great">Très bonne</option></select>
+        <div class="sleep-week-title"><span>Les 7 derniers jours</span><span class="meta" id="sleepAverage"></span></div>
+        <div id="sleepChart" class="sleep-chart" aria-label="Durées de sommeil des sept derniers jours"></div>
+      </section>
+    </div>
+    <div class="col">
+      <section class="card">
+        <h2>Activité physique <button type="button" id="addSport">+ Ajouter</button></h2>
+        <div id="sportWeek" class="sport-week" aria-label="Jours actifs sur les sept derniers jours"></div>
+        <p class="meta" id="sportSummary"></p>
+        <div id="sportList"></div>
+      </section>
+      <section class="card tip-section">
+        <span class="eyebrow">Une idée pour aujourd’hui</span>
+        <h2>Conseil bien-être</h2>
+        <p id="tipText"></p>
+        <span class="meta">À adapter à tes besoins et à tes envies.</span>
+      </section>
+    </div>
+  </div>
+</main>
+</div>
+<dialog id="sportDialog" aria-labelledby="sportTitle"><form id="sportForm">
+  <h2 id="sportTitle">Nouvelle séance</h2>
+  <label>Activité<input id="sportName" required maxlength="80" autocomplete="off" placeholder="Ex : Marche, course, vélo"></label>
+  <label>Durée (minutes)<input id="sportDuration" type="number" required min="1" max="1440" step="1"></label>
+  <label>Date<input id="sportDate" type="date" required></label>
+  <div class="acts"><button type="button" class="ghost danger" id="sportDelete" hidden>Supprimer</button><span class="sp"></span><button type="button" class="ghost" id="sportCancel">Annuler</button><button type="submit" class="btn">Enregistrer</button></div>
+</form></dialog>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/health-tips.js"></script>
+<script src="../assets/js/health.js"></script>
+</body>
+</html>
