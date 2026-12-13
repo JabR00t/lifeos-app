@@ -1,7 +1,7 @@
 /* Barre latérale : la page courante est lue dans <body data-page="...">.
-   Remplace '#' par le fichier de la page quand elle existe (ex. 'productivity.html'). */
+   Les liens sont relatifs au dossier pages/. */
 var NAV=[
-  ['home','Accueil','../index.html','home'],
+  ['home','Accueil','home.html','home'],
   ['book','Productivité & Études','productivity.html','productivity'],
   ['heart','Santé & Bien-être','health.html','health'],
   ['read','Lecture & Loisirs','reading.html','reading'],
