@@ -16,7 +16,8 @@ lifeos-app/
 │   ├── reading.html
 │   ├── spiritual.html
 │   ├── health.html
-│   └── productivity.html
+│   ├── productivity.html
+│   └── settings.html
 ├── assets/
 │   ├── css/
 │   │   ├── tokens.css          # colors, dark/light variables, base
@@ -27,6 +28,7 @@ lifeos-app/
 │   │   ├── spiritual.css       # spiritual page styles
 │   │   ├── health.css          # health page styles
 │   │   ├── productivity.css    # productivity page styles
+│   │   ├── settings.css        # preferences page styles
 │   │   └── welcome.css         # splash screen
 │   ├── js/
 │   │   ├── storage.js          # localStorage helper
@@ -39,7 +41,8 @@ lifeos-app/
 │   │   ├── spiritual.js        # prayers, Quran, spiritual goals
 │   │   ├── health.js           # hydration, sleep, activity
 │   │   ├── health-tips.js      # daily wellness tips
-│   │   └── productivity.js     # Pomodoro, tasks, calendar and deadlines
+│   │   ├── productivity.js     # Pomodoro, tasks, calendar and deadlines
+│   │   └── settings.js         # appearance, local backups and resets
 │   └── img/
 │       └── favicon.svg
 ├── .gitignore
@@ -49,6 +52,10 @@ lifeos-app/
 ## Visual design and covers
 
 LifeOS uses an editorial paper-and-ink theme, with Fraunces and Instrument Sans (system fallbacks). Optional ISBNs load covers from Open Library; example books use reference editions. If a cover is missing or offline, a typographic cover remains. The cover service receives the ISBN and normal connection metadata, not reading notes or progress. Reading data stays in localStorage.
+
+## Local data and preferences
+
+Settings supports system, light and dark modes, versioned JSON export/import for LifeOS keys only, and confirmed individual pillar resets. Restore replaces saved LifeOS data; close other LifeOS tabs before restoring or resetting. Backups are unencrypted and should be kept private. Unsaved demo content is not included; a reset clears records and keeps default habit labels or tracker targets where applicable.
 
 ## Adding a new page
 
@@ -65,3 +72,5 @@ LifeOS uses an editorial paper-and-ink theme, with Fraunces and Instrument Sans 
 - [x] Health & Wellness (manual tracking and daily tips)
 - [x] Reading & Entertainment
 - [x] Spiritual Life (static dated Casablanca prayer times; verse requires internet)
+
+- [x] Settings (appearance, JSON backup and individual resets)
