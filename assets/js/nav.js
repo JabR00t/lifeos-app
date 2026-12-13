@@ -2,7 +2,7 @@
    Remplace '#' par le fichier de la page quand elle existe (ex. 'productivity.html'). */
 var NAV=[
   ['home','Accueil','../index.html','home'],
-  ['book','Productivité & Études','#','productivity'],
+  ['book','Productivité & Études','productivity.html','productivity'],
   ['heart','Santé & Bien-être','health.html','health'],
   ['read','Lecture & Loisirs','reading.html','reading'],
   ['mosque','Spiritualité','spiritual.html','spiritual'],

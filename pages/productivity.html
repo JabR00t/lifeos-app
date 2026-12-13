@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LifeOS – Productivité &amp; Études</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/productivity.css">
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/icons.js"></script>
+<script src="../assets/js/theme.js"></script>
+</head>
+<body data-page="productivity">
+<div class="app">
+<aside>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>LifeOS</div>
+  <p class="sidebar-label">Mon carnet de vie</p>
+  <nav id="nav"></nav>
+  <div class="foot"><span class="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Paramètres</span><button type="button" id="theme" aria-label="Changer de thème"></button></div>
+</aside>
+<main>
+  <div class="head"><div><span class="eyebrow">Carnet / Concentration</span><h1>Productivité &amp; Études</h1><p class="sub">Organise tes journées et avance une tâche à la fois.</p></div></div>
+  <div class="stats">
+    <div class="card stat"><div class="ic" id="focusIcon"></div><div><small>Concentration</small><b id="sessionStat">0</b><em>Sessions aujourd’hui</em></div></div>
+    <div class="card stat"><div class="ic" id="taskIcon"></div><div><small>Mes tâches</small><b id="taskStat">0/0</b><em>Terminées</em></div></div>
+    <div class="card stat"><div class="ic" id="dateIcon"></div><div><small>Échéances</small><b id="deadlineStat">0</b><em>À venir ou en retard</em></div></div>
+  </div>
+  <div class="grid prod-grid">
+    <div class="col">
+      <section class="card focus-section">
+        <h2>Pomodoro <span class="meta">25 / 5 min</span></h2>
+        <div class="chips" id="timerModes"><button type="button" class="chip on" data-mode="focus">Concentration</button><button type="button" class="chip" data-mode="break">Pause</button></div>
+        <div class="timer-face"><span id="timerText" role="timer" aria-label="Temps restant">25:00</span><span id="timerLabel" class="meta">Prêt à commencer</span></div>
+        <div class="bar"><i id="timerBar"></i></div>
+        <div class="timer-actions"><button type="button" class="btn" id="timerToggle">Démarrer</button><button type="button" class="ghost" id="timerReset">Réinitialiser</button></div>
+        <p class="meta" id="timerNote">Les pauses démarrent manuellement.</p>
+      </section>
+      <section class="card">
+        <h2>Mes tâches <button type="button" id="addTask">+ Ajouter</button></h2>
+        <div class="chips" id="taskFilters"><button type="button" class="chip on" data-filter="all">Toutes</button><button type="button" class="chip" data-filter="open">À faire</button><button type="button" class="chip" data-filter="done">Terminées</button></div>
+        <div id="taskList"></div>
+      </section>
+    </div>
+    <div class="col">
+      <section class="card calendar-section">
+        <h2>Mon calendrier <button type="button" id="addEvent">+ Ajouter</button></h2>
+        <div class="calendar-head"><button type="button" class="mini" id="prevMonth" aria-label="Mois précédent">‹</button><strong id="monthLabel"></strong><button type="button" class="mini" id="nextMonth" aria-label="Mois suivant">›</button></div>
+        <div class="calendar-grid calendar-weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+        <div class="calendar-grid" id="calendarDays"></div>
+        <div class="selected-head"><strong id="selectedLabel"></strong><button type="button" class="ghost" id="todayBtn">Aujourd’hui</button></div>
+        <div id="eventList"></div>
+      </section>
+      <section class="card">
+        <h2>Mes échéances <button type="button" id="addDeadline">+ Ajouter</button></h2>
+        <div id="deadlineList"></div>
+      </section>
+    </div>
+  </div>
+</main>
+</div>
+<dialog id="taskDialog" aria-labelledby="taskTitle"><form id="taskForm">
+  <h2 id="taskTitle">Nouvelle tâche</h2>
+  <label>Tâche<input id="taskName" required maxlength="120" autocomplete="off"></label>
+  <label>Priorité<select id="taskPriority"><option value="high">Haute</option><option value="normal" selected>Normale</option><option value="low">Basse</option></select></label>
+  <div class="acts"><button type="button" class="ghost danger" id="taskDelete" hidden>Supprimer</button><span class="sp"></span><button type="button" class="ghost" id="taskCancel">Annuler</button><button type="submit" class="btn">Enregistrer</button></div>
+</form></dialog>
+<dialog id="eventDialog" aria-labelledby="eventTitle"><form id="eventForm">
+  <h2 id="eventTitle">Nouvel événement</h2>
+  <label>Titre<input id="eventName" required maxlength="120" autocomplete="off"></label>
+  <label>Date<input id="eventDate" type="date" required></label>
+  <label>Type<select id="eventType"><option value="event">Événement</option><option value="deadline">Échéance</option></select></label>
+  <div class="acts"><button type="button" class="ghost danger" id="eventDelete" hidden>Supprimer</button><span class="sp"></span><button type="button" class="ghost" id="eventCancel">Annuler</button><button type="submit" class="btn">Enregistrer</button></div>
+</form></dialog>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/productivity.js"></script>
+</body>
+</html>
