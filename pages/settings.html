@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LifeOS – Paramètres</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/settings.css">
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/icons.js"></script>
+<script src="../assets/js/theme.js"></script>
+</head>
+<body data-page="settings">
+<div class="app">
+<aside>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>LifeOS</div>
+  <p class="sidebar-label">Mon carnet de vie</p>
+  <nav id="nav"></nav>
+  <div class="foot"><span class="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Paramètres</span><button type="button" id="theme" aria-label="Changer de thème"></button></div>
+</aside>
+<main>
+  <div class="head"><div><span class="eyebrow">Carnet / Préférences</span><h1>Paramètres</h1><p class="sub">Ton espace, tes choix, tes données.</p></div></div>
+  <div class="settings-stack">
+    <section class="card">
+      <h2>Apparence</h2>
+      <p class="meta">Choisis le thème de ton carnet. Le mode automatique suit ton appareil.</p>
+      <fieldset class="theme-options" id="themeOptions"><legend class="sr-only">Thème</legend>
+        <label><input type="radio" name="appearance" value="auto"><span class="theme-sample auto"><i></i><i></i></span><strong>Automatique</strong><small>Selon ton appareil</small></label>
+        <label><input type="radio" name="appearance" value="light"><span class="theme-sample light"><i></i><i></i></span><strong>Clair</strong><small>Papier et encre</small></label>
+        <label><input type="radio" name="appearance" value="dark"><span class="theme-sample dark"><i></i><i></i></span><strong>Sombre</strong><small>Midnight Ink</small></label>
+      </fieldset>
+    </section>
+    <section class="card">
+      <h2>Sauvegarde et restauration</h2>
+      <p class="meta">Tes données restent dans ce navigateur. Garde une copie JSON pour les transférer ou les restaurer. Le fichier contient tes données personnelles en clair.</p>
+      <div class="settings-row"><div><strong>Exporter mes données</strong><p class="meta">Les cinq piliers et le thème enregistré.</p></div><button type="button" class="btn" id="exportBtn">Exporter (.json)</button></div>
+      <div class="settings-row"><div><strong>Importer une sauvegarde</strong><p class="meta">Remplace les données LifeOS par celles du fichier. Ferme les autres onglets LifeOS avant de restaurer.</p></div><button type="button" class="ghost" id="importBtn">Choisir un fichier</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>
+      <p id="backupStatus" class="settings-status" role="status"></p>
+    </section>
+    <section class="card reset-section">
+      <h2>Réinitialiser un pilier</h2>
+      <p class="meta">Efface uniquement les données du pilier sélectionné. Les autres piliers et le thème restent inchangés. Exporte une sauvegarde avant toute suppression et ferme les autres onglets LifeOS.</p>
+      <div id="resetRows"></div>
+    </section>
+  </div>
+</main></div>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle"><div class="fm"><h2 id="confirmTitle">Confirmer</h2><p id="confirmText"></p><div class="acts"><span class="sp"></span><button type="button" class="ghost" id="confirmCancel">Annuler</button><button type="button" class="btn" id="confirmApply">Confirmer</button></div></div></dialog>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/settings.js"></script>
+</body></html>
