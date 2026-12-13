@@ -37,3 +37,7 @@ h1{margin:0;font:500 clamp(36px,4vw,58px)/1.05 var(--serif);letter-spacing:-.055
 @media(max-width:360px){main{padding-inline:14px}aside{padding-inline:14px}.stat b{font-size:23px}}
 
 .foot a.set{color:var(--mute);text-decoration:none}.foot a.set:hover,.foot a.set[aria-current="page"]{color:var(--pri)}
+
+/* Le logo renvoie à la page de bienvenue. */
+a.logo{color:var(--ink);text-decoration:none;align-self:flex-start}
+a.logo:hover{color:var(--pri)}
