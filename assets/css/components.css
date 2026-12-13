@@ -1,41 +1,36 @@
-/* Composants réutilisables : titres de carte, boutons, fenêtres (dialog) */
-h2{margin:0 0 12px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
-h2 button{border:0;background:none;color:var(--pri);font:600 12px inherit;font-family:inherit;cursor:pointer}
-.btn{border:0;background:var(--pri);color:#fff;border-radius:10px;padding:9px 20px;font:600 12.5px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
-.btn:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+/* Éléments interactifs partagés. */
+h2{margin:0 0 17px;font:500 25px/1.2 var(--serif);letter-spacing:-.035em;display:flex;justify-content:space-between;align-items:center;gap:12px}
+h2 button{border:0;background:none;color:var(--pri);font:700 12px var(--sans);cursor:pointer;padding:6px 0;flex:none}
+.btn{border:1px solid var(--pri);background:var(--pri);color:var(--action-text);border-radius:2px;padding:9px 18px;font:600 13px var(--sans);cursor:pointer}
+.btn:hover{filter:brightness(.94)}
 .sp{flex:1}
-dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:0;width:min(420px,92vw);font:inherit}
-dialog::backdrop{background:rgba(10,18,30,.55)}
-dialog form,dialog .fm{padding:22px}
-dialog h2{font-size:16px;margin-bottom:4px}
+dialog{border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);padding:0;width:min(460px,92vw);max-height:90vh;overflow:auto;font:inherit}
+dialog::backdrop{background:rgba(18,20,17,.65)}
+dialog form,dialog .fm{padding:24px}
+dialog h2{font-size:25px;margin-bottom:10px}
 dialog label{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-top:12px}
-dialog input,dialog select{width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--side);color:var(--ink);font:500 13px "Plus Jakarta Sans",system-ui,sans-serif}
-dialog input[type=range]{padding:0;border:0;background:none;accent-color:var(--pri)}
-dialog input:focus-visible,dialog select:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+dialog input,dialog select{width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);font:500 14px var(--sans)}
+dialog input[type=range]{padding:0;border:0;background:none;accent-color:var(--blue)}
 dialog output{color:var(--ink);float:right}
-.acts{display:flex;align-items:center;gap:8px;margin-top:20px}
-.ghost{border:0;background:none;color:var(--mute);font:600 12.5px "Plus Jakarta Sans",system-ui,sans-serif;padding:9px 12px;border-radius:10px;cursor:pointer}
-.ghost:hover{background:var(--pri-soft);color:var(--pri)}
-.ghost.danger{color:#d9534f}.ghost.danger:hover{background:rgba(217,83,79,.12);color:#d9534f}
-.ghost:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.acts{display:flex;align-items:center;gap:8px;margin-top:22px;flex-wrap:wrap}
+.ghost{border:1px solid transparent;background:none;color:var(--mute);font:600 13px var(--sans);padding:9px 10px;border-radius:2px;cursor:pointer}
+.ghost:hover{border-color:var(--line);color:var(--ink)}
+.ghost.danger{color:var(--pri)}
 .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
 .row:first-child{border-top:0}.row span{color:var(--mute)}
-
-/* Composants partagés : progression, filtres, listes et petits contrôles. */
-.bar{height:5px;border-radius:9px;background:var(--track);margin-top:7px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--blue);border-radius:9px;transition:width .3s}
-.ring{width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--pri) calc(var(--p,0)*1%),var(--track) 0);display:grid;place-items:center;flex:none}
-.ring span{width:66px;height:66px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:700;font-size:16px}
-.empty{color:var(--mute);font-size:12.5px;margin:6px 0}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.chip{border:0;border-radius:99px;padding:5px 12px;font:inherit;font-size:12px;font-weight:600;background:none;color:var(--mute);cursor:pointer}
-.chip.on{background:var(--pri-soft);color:var(--pri)}
-.tag{display:inline-block;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:600;white-space:nowrap}
-.tag.done{background:var(--pri-soft);color:var(--pri)}
+.bar{height:4px;background:var(--track);margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.ring{width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--blue) calc(var(--p,0)*1%),var(--track) 0);display:grid;place-items:center;flex:none}
+.ring span{width:74px;height:74px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:600 18px var(--serif)}
+.empty{color:var(--mute);font-size:13px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.chip{border:0;border-bottom:2px solid transparent;padding:6px 0 10px;margin-bottom:-1px;font:600 13px var(--sans);background:none;color:var(--mute);cursor:pointer}
+.chip.on{border-bottom-color:var(--pri);color:var(--ink)}
+.tag{display:inline-block;font-size:11px;font-weight:600;color:var(--mute)}
+.tag.done{color:var(--blue)}
 .meta{font-size:12px;color:var(--mute)}
-.mini{border:1px solid var(--line);background:var(--side);color:var(--ink);border-radius:6px;min-width:26px;height:26px;font:inherit;cursor:pointer;flex:none}
-.mini:hover{background:var(--pri-soft);color:var(--pri)}
-.chip:focus-visible,.mini:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
-.rowi{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.mini{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:2px;min-width:30px;height:30px;font:inherit;cursor:pointer;flex:none}
+.mini:hover{border-color:var(--pri);color:var(--pri)}
+.rowi{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:13px}
 .rowi:first-child{border-top:0}
 .rowi .tx{min-width:0;overflow-wrap:anywhere}
