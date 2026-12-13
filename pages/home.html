@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LifeOS – Accueil</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/home.css">
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/icons.js"></script>
+<script src="../assets/js/theme.js"></script>
+</head>
+<body data-page="home">
+<div class="app">
+<aside>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>LifeOS</div>
+  <p class="sidebar-label">Mon carnet de vie</p>
+  <nav id="nav"></nav>
+  <div class="foot"><span class="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Paramètres</span><button type="button" id="theme" aria-label="Changer de thème"></button></div>
+</aside>
+<main>
+  <header class="head home-head"><div><span class="eyebrow">Carnet / Vue d’ensemble</span><h1>Accueil</h1><p class="sub">Retrouve tes progrès et tes cinq piliers au même endroit.</p></div><time id="homeDate" class="meta"></time></header>
+  <section class="home-today" aria-labelledby="todayTitle">
+    <h2 id="todayTitle">Aujourd’hui</h2>
+    <div class="home-metrics">
+      <a href="productivity.html"><span class="meta">Concentration</span><strong id="todayFocus">—</strong><small>Sessions terminées</small></a>
+      <a href="health.html"><span class="meta">Hydratation</span><strong id="todayWater">—</strong><small>Verres enregistrés</small></a>
+      <a href="reading.html"><span class="meta">Lecture</span><strong id="todayReading">—</strong><small>Pages lues</small></a>
+      <a href="spiritual.html"><span class="meta">Prières</span><strong id="todayPrayers">—</strong><small>Prières accomplies</small></a>
+      <a href="personal-growth.html"><span class="meta">Habitudes</span><strong id="todayHabits">—</strong><small>Habitudes cochées</small></a>
+    </div>
+    <p class="meta">Les indicateurs reflètent les données enregistrées dans ce navigateur.</p>
+  </section>
+  <div class="grid home-grid">
+    <section class="card">
+      <h2>Mes cinq piliers</h2>
+      <div id="homePillars"></div>
+    </section>
+    <section class="card">
+      <h2>Mes prochaines échéances</h2>
+      <div id="homeDeadlines"></div>
+      <a class="home-link" href="productivity.html">Ouvrir mon calendrier <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+  <footer class="home-footer"><a href="../index.html">Retour à la bienvenue</a><span>LifeOS · Mon carnet de vie</span></footer>
+</main>
+</div>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/home.js"></script>
+</body>
+</html>
