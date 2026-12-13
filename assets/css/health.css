@@ -1,0 +1,32 @@
+/* Carnet de santé : verre, sommeil et rythme hebdomadaire. */
+.health-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.health-number{font:500 46px/1 var(--serif);letter-spacing:-.04em;color:var(--blue);font-variant-numeric:tabular-nums}
+.water-header,.sleep-entry{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.health-step,.health-target{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.health-target{margin-top:16px}.health-target output{min-width:24px;text-align:center;font-weight:600}
+.health-step button:disabled,.health-target button:disabled{opacity:.45;cursor:default}
+.glass-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:20px 0 16px}
+.glass{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:3px 0;background:none;border:0;color:var(--mute);cursor:pointer}
+.glass svg{width:100%;max-width:36px;height:44px;overflow:visible}
+.glass .water-fill{fill:transparent}.glass.on{color:var(--blue)}.glass.on .water-fill{fill:var(--blue);opacity:.7}
+.glass span{font-size:10px;font-variant-numeric:tabular-nums}
+.quality-label{display:block;color:var(--mute);font-size:12px;margin-top:18px;margin-bottom:5px}
+#sleepQuality{width:100%;max-width:280px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px}
+.sleep-week-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:26px;font-size:13px;font-weight:600}
+.sleep-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:14px}
+.sleep-day{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;color:var(--mute);font-size:11px}
+.sleep-track{height:100px;width:100%;max-width:28px;display:flex;align-items:flex-end;background:var(--track)}
+.sleep-track i{width:100%;display:block;background:var(--blue)}
+.sleep-day b{font-weight:600;color:var(--ink);font-size:10px;white-space:nowrap}
+.sleep-day:last-child>span:last-child,.sport-day:last-child>span:last-child{color:var(--pri);font-weight:700}
+.sport-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:22px 0 12px}
+.sport-day{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--mute);font-size:11px}
+.sport-dot{width:24px;height:24px;border:1px solid var(--mute);border-radius:50%;display:grid;place-items:center}
+.sport-dot.on{background:var(--blue);border-color:var(--blue);color:var(--bg);font-weight:700}
+.sport-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.sport-row .sport-info{flex:1;min-width:0;overflow-wrap:anywhere}
+.sport-row b{display:block;font-weight:600}.sport-row small{color:var(--mute)}
+.tip-section{background:var(--card);border-top:2px solid var(--blue);padding:22px}
+.tip-section h2{margin-bottom:12px}.tip-section p{font:400 25px/1.4 var(--serif);margin:12px 0 18px}
+@media(max-width:1000px){.health-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.glass-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.sleep-chart{gap:4px}.sport-dot{width:22px;height:22px}.tip-section{padding:17px}}
