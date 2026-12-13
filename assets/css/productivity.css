@@ -1,0 +1,31 @@
+/* Carnet de productivité : concentration, tâches et calendrier. */
+.prod-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+.focus-section{background:var(--card);padding:22px;border-top:2px solid var(--blue)}
+.timer-face{display:flex;flex-direction:column;align-items:center;gap:4px;padding:24px 0 19px}
+#timerText{font:500 clamp(58px,6vw,90px)/1 var(--serif);letter-spacing:-.065em;color:var(--blue);font-variant-numeric:tabular-nums}
+.timer-actions{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+#timerNote{text-align:center;margin:12px 0 0}
+.task-row,.event-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.task-row:first-child,.event-row:first-child{border-top:0}
+.task-row label{display:flex;gap:10px;align-items:center;flex:1;min-width:0;cursor:pointer}
+.task-row input{width:18px;height:18px;accent-color:var(--blue);margin:0;flex:none}
+.task-text,.event-info{min-width:0;flex:1;overflow-wrap:anywhere}
+.task-text b,.event-info b{font-size:14px;font-weight:600;display:block}
+.task-text small,.event-info small{font-size:11px;color:var(--mute);display:block;margin-top:3px}
+.task-text small.high,.event-info small.overdue{color:var(--pri);font-weight:700}
+.task-row input:checked+.task-text b,.event-row.done .event-info b{text-decoration:line-through;color:var(--mute)}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 14px}
+#monthLabel{font:500 21px var(--serif);text-transform:capitalize}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.calendar-weekdays{text-align:center;font-size:11px;color:var(--mute);margin-bottom:7px}
+.cal-day{aspect-ratio:1.15;min-width:0;position:relative;display:grid;place-items:center;border:1px solid transparent;border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;font-size:13px}
+.cal-day:hover{border-color:var(--line);background:var(--card)}
+.cal-day.today{color:var(--pri);font-weight:700}
+.cal-day.selected{border-color:var(--blue);background:var(--blue-soft)}
+.cal-day.has-event:after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;bottom:4px;background:var(--blue)}
+.cal-day.has-deadline:after{background:var(--pri)}
+.selected-head{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:16px;padding-top:9px;gap:8px}
+.selected-head strong{font-size:13px;text-transform:capitalize}
+.event-row .event-check{width:18px;height:18px;accent-color:var(--blue);margin:0;flex:none}
+@media(max-width:1000px){.prod-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.focus-section{padding:16px}.cal-day{aspect-ratio:1;min-height:32px}.calendar-grid{gap:2px}}
