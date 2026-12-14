@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LifeOS – Lecture &amp; Loisirs</title>
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/tokens.css">
 <link rel="stylesheet" href="../assets/css/layout.css">
 <link rel="stylesheet" href="../assets/css/components.css">
@@ -23,51 +23,90 @@
   <div class="foot"><span class="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Paramètres</span><button type="button" id="theme" aria-label="Changer de thème"></button></div>
 </aside>
 <main>
-  <div class="head"><div><span class="eyebrow">Carnet / Bibliothèque</span><h1>Lecture &amp; Loisirs</h1><p class="sub">Consacre du temps à tes loisirs et à la découverte.</p></div><svg class="pillar-art" viewBox="0 0 70 60" fill="none" aria-hidden="true" focusable="false"><ellipse cx="35" cy="55" rx="25" ry="3" fill="#c6aa7c" opacity=".26"/><path d="M6 17c12-5 21-3 29 3 8-6 17-8 29-3v31c-12-4-21-3-29 2-8-5-17-6-29-2z" fill="#9e784e"/><path d="M10 12c10-4 18-2 25 4v30c-7-6-15-8-25-4z" fill="#e9d8b7"/><path d="M60 12c-10-4-18-2-25 4v30c7-6 15-8 25-4z" fill="#cfb88f"/><path d="M16 21c5-1 9 0 14 3m-14 4c5-1 9 0 14 3m10-7c5-3 9-4 14-3m-14 10c5-3 9-4 14-3" stroke="#9e784e" stroke-width="1.6" stroke-linecap="round"/><path d="M46 12v14l4-3 4 3V11" fill="#bc7161"/></svg></div>
-  <div class="stats">
+  <div class="head rd-in" style="--i:0"><div><span class="eyebrow">Carnet / Bibliothèque</span><h1>Lecture &amp; Loisirs</h1><p class="sub">Consacre du temps à tes loisirs et à la découverte.</p></div><svg class="pillar-art rd-float" viewBox="0 0 70 60" fill="none" aria-hidden="true" focusable="false"><ellipse cx="35" cy="55" rx="25" ry="3" fill="#c6aa7c" opacity=".26"/><path d="M6 17c12-5 21-3 29 3 8-6 17-8 29-3v31c-12-4-21-3-29 2-8-5-17-6-29-2z" fill="#9e784e"/><path d="M10 12c10-4 18-2 25 4v30c-7-6-15-8-25-4z" fill="#e9d8b7"/><path d="M60 12c-10-4-18-2-25 4v30c7-6 15-8 25-4z" fill="#cfb88f"/><path d="M16 21c5-1 9 0 14 3m-14 4c5-1 9 0 14 3m10-7c5-3 9-4 14-3m-14 10c5-3 9-4 14-3" stroke="#9e784e" stroke-width="1.6" stroke-linecap="round"/><path d="M46 12v14l4-3 4 3V11" fill="#bc7161"/></svg></div>
+
+  <div class="stats rd-in" style="--i:1">
     <div class="card stat"><div class="ic g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><div><small>En cours</small><b id="sC">0</b><em>Livres</em></div></div>
     <div class="card stat"><div class="ic g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg></div><div><small>Terminés</small><b id="sF">0</b><em>Cette année</em></div></div>
     <div class="card stat"><div class="ic g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div><div><small>Pages</small><b id="sP">0/20</b><em>Aujourd’hui</em></div></div>
+    <div class="card stat"><div class="ic g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 01-10 0c0-2.4 1.3-3.8 2.5-5 .2 1.8 1 2.8 2 3 0-3 .3-5.5.5-8z"/></svg></div><div><small>Série</small><b id="sS">0</b><em id="sSl">jour d’affilée</em></div></div>
   </div>
+
   <div class="grid">
     <div class="col">
-      <div class="card">
-        <h2>Ma bibliothèque <button type="button" id="addB">+ Ajouter</button></h2>
-        <div class="chips" id="bkF"><button type="button" class="chip on" data-f="all">Tous</button><button type="button" class="chip" data-f="doing">En cours</button><button type="button" class="chip" data-f="todo">À lire</button><button type="button" class="chip" data-f="done">Terminés</button></div>
+      <section class="card rd-in" style="--i:2" aria-labelledby="libTitle">
+        <h2 id="libTitle">Ma bibliothèque <button type="button" id="addB" class="rd-add"><span aria-hidden="true">+</span> Ajouter un livre</button></h2>
+        <div class="rd-tools">
+          <div class="chips" id="bkF">
+            <button type="button" class="chip on" data-f="all">Tous<span class="n"></span></button>
+            <button type="button" class="chip" data-f="doing">En cours<span class="n"></span></button>
+            <button type="button" class="chip" data-f="todo">À lire<span class="n"></span></button>
+            <button type="button" class="chip" data-f="done">Terminés<span class="n"></span></button>
+          </div>
+          <div class="rd-filters">
+            <label class="rd-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="bkQ" type="search" autocomplete="off" placeholder="Titre ou auteur…" aria-label="Rechercher dans la bibliothèque"><kbd aria-hidden="true">/</kbd></label>
+            <select id="bkS" class="rd-select" aria-label="Trier les livres"><option value="status">Par statut</option><option value="progress">Par progression</option><option value="title">Par titre</option><option value="recent">Ajout récent</option></select>
+          </div>
+        </div>
         <div id="bkL"></div>
-        <p class="cover-credit">Couvertures par <a href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer">Open Library</a> · ISBN facultatif.</p>
-      </div>
+        <p class="cover-credit">Couvertures et recherche par <a href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer">Open Library</a> · ISBN facultatif · Raccourci <kbd>/</kbd> pour chercher.</p>
+      </section>
     </div>
+
     <div class="col">
-      <div class="card">
-        <h2>Objectifs de lecture</h2>
-        <div class="og"><div class="ring" id="yRing"><span id="yTxt">0/12</span></div><div><b id="yLbl"></b><div class="gs">Objectif <button type="button" class="mini" id="ygM" aria-label="Moins un livre">−</button><output id="ygV">12</output><button type="button" class="mini" id="ygP" aria-label="Plus un livre">+</button> livres</div></div></div>
-        <div class="og2"><b>Pages aujourd’hui</b> <span class="meta" id="pgTxt"></span><div class="bar"><i id="pgBar"></i></div><div class="gs">Objectif quotidien <button type="button" class="mini" id="pgM" aria-label="Moins cinq pages">−</button><output id="pgV">20</output><button type="button" class="mini" id="pgP" aria-label="Plus cinq pages">+</button> pages</div></div>
-      </div>
-      <div class="card">
-        <h2>Journal et citations</h2>
-        <div class="chips" id="nK"><button type="button" class="chip on" data-k="j">Journal</button><button type="button" class="chip" data-k="c">Citations</button></div>
-        <form class="jf" id="nf"><input id="nI" maxlength="200" required autocomplete="off" aria-label="Texte de la note"><input id="nS" maxlength="60" autocomplete="off" placeholder="Livre ou auteur (facultatif)" aria-label="Livre ou auteur"><button class="btn" type="submit">Ajouter</button></form>
+      <section class="card rd-in" style="--i:3" aria-labelledby="goalTitle">
+        <h2 id="goalTitle">Objectifs de lecture</h2>
+        <div class="og"><div class="ring" id="yRing"><span id="yTxt">0/12</span></div><div><b id="yLbl"></b><p class="rd-hint" id="yHint"></p><div class="gs">Objectif <button type="button" class="mini" id="ygM" aria-label="Moins un livre">−</button><output id="ygV">12</output><button type="button" class="mini" id="ygP" aria-label="Plus un livre">+</button> livres</div></div></div>
+        <div class="og2" id="pgBox"><div class="rd-row"><b>Pages aujourd’hui</b> <span class="meta" id="pgTxt"></span></div><div class="bar"><i id="pgBar"></i></div><div class="gs">Objectif quotidien <button type="button" class="mini" id="pgM" aria-label="Moins cinq pages">−</button><output id="pgV">20</output><button type="button" class="mini" id="pgP" aria-label="Plus cinq pages">+</button> pages</div></div>
+      </section>
+
+      <section class="card rd-in" style="--i:4" aria-labelledby="wkTitle">
+        <h2 id="wkTitle">Rythme de la semaine</h2>
+        <p class="meta rd-sum" id="wkTot"></p>
+        <div class="rd-chart" id="wkC" role="img"></div>
+        <ul class="rd-legend" aria-hidden="true"><li><i></i>Objectif atteint</li><li><i class="t"></i>Aujourd’hui</li><li><i class="g"></i><span id="wkG">Objectif</span></li></ul>
+      </section>
+
+      <section class="card rd-in" style="--i:5" aria-labelledby="noteTitle">
+        <h2 id="noteTitle">Journal et citations</h2>
+        <div class="chips" id="nK"><button type="button" class="chip on" data-k="j">Journal<span class="n"></span></button><button type="button" class="chip" data-k="c">Citations<span class="n"></span></button></div>
+        <form class="jf" id="nf"><input id="nI" maxlength="200" required autocomplete="off" aria-label="Texte de la note"><input id="nS" maxlength="60" autocomplete="off" list="bkDL" placeholder="Livre ou auteur (facultatif)" aria-label="Livre ou auteur"><button class="btn" type="submit">Ajouter</button></form>
+        <datalist id="bkDL"></datalist>
         <div id="nL"></div>
-      </div>
+        <button type="button" class="rd-more" id="nMore" hidden></button>
+      </section>
     </div>
   </div>
-  <footer class="daily-quote" aria-labelledby="dailyQuoteTitle">
+
+  <footer class="daily-quote rd-in" style="--i:6" aria-labelledby="dailyQuoteTitle">
     <div class="quote-heading"><h2 id="dailyQuoteTitle">Citation du jour</h2><time id="dailyQuoteDate" class="meta"></time></div>
     <figure><blockquote id="dailyQuoteText"></blockquote><figcaption id="dailyQuoteSource"></figcaption></figure>
   </footer>
 </main>
 </div>
-<dialog id="dlgB" aria-labelledby="bTt"><form id="bf">
+
+<dialog id="dlgB" aria-labelledby="bTt"><form id="bf" novalidate>
   <h2 id="bTt">Nouveau livre</h2>
+  <div id="olWrap">
+    <p class="rd-dlg-sub">Cherche le livre sur Open Library pour remplir les champs, ou saisis-les toi-même.</p>
+    <div class="rd-ol"><input id="olQ" maxlength="100" autocomplete="off" placeholder="Ex : L’Alchimiste" aria-label="Titre à rechercher sur Open Library"><button type="button" class="ghost" id="olB">Rechercher</button></div>
+    <div id="olR" class="rd-ol-res" aria-live="polite"></div>
+  </div>
   <label>Titre<input id="fT" required maxlength="80" autocomplete="off"></label>
   <label>Auteur<input id="fA" maxlength="60" autocomplete="off"></label>
   <label>ISBN (facultatif)<input id="fISBN" maxlength="25" autocomplete="off" placeholder="Ex : 9780735211292"></label>
-  <label>Nombre de pages<input id="fN" type="number" min="0" max="9999"></label>
-  <label>Page actuelle<input id="fC" type="number" min="0" max="9999" value="0"></label>
+  <input type="hidden" id="fCv">
+  <div class="rd-2">
+    <label>Nombre de pages<input id="fN" type="number" min="0" max="9999" inputmode="numeric"></label>
+    <label>Page actuelle<input id="fC" type="number" min="0" max="9999" value="0" inputmode="numeric"></label>
+  </div>
   <label>Statut<select id="fS"><option value="todo">À lire</option><option value="doing">En cours</option><option value="done">Terminé</option></select></label>
+  <label id="fRw" hidden>Ma note<select id="fR"><option value="0">Pas de note</option><option value="5">★★★★★ Coup de cœur</option><option value="4">★★★★ Très bien</option><option value="3">★★★ Bien</option><option value="2">★★ Moyen</option><option value="1">★ Décevant</option></select></label>
   <div class="acts"><button type="button" class="ghost danger" id="fDel" hidden>Supprimer</button><span class="sp"></span><button type="button" class="ghost" data-close>Annuler</button><button class="btn" type="submit">Enregistrer</button></div>
 </form></dialog>
+
+<div class="rd-toast" id="toast" role="status" aria-live="polite"></div>
+
 <script src="../assets/js/nav.js"></script>
 <script src="../assets/js/utils.js"></script>
 <script src="../assets/js/reading.js"></script>
