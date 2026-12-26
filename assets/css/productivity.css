@@ -1,31 +1,44 @@
-/* Carnet de productivité : concentration, tâches et calendrier. */
+/* Productivité & Études — Aurora : concentration, tâches et calendrier. */
 .prod-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
-.focus-section{background:var(--card);padding:22px;border-top:2px solid var(--blue)}
-.timer-face{display:flex;flex-direction:column;align-items:center;gap:4px;padding:24px 0 19px}
-#timerText{font:500 clamp(58px,6vw,90px)/1 var(--serif);letter-spacing:-.065em;color:var(--blue);font-variant-numeric:tabular-nums}
-.timer-actions{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+
+/* Minuteur : grand chiffre lumineux */
+.focus-section{overflow:hidden}
+.focus-section::after{content:"";position:absolute;width:320px;height:320px;left:50%;top:40%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--pri-soft),transparent 65%);pointer-events:none;z-index:0}
+.focus-section>*{position:relative;z-index:1}
+.timer-face{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 0 16px}
+#timerText{font:600 clamp(64px,7vw,104px)/1 var(--serif);letter-spacing:-.06em;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 24px var(--glow))}
+#timerLabel{padding:4px 12px;border-radius:999px;background:var(--track);font-weight:600}
+.focus-section .bar{height:10px}
+.timer-actions{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.timer-actions .btn{padding:12px 28px;font-size:14px}
 #timerNote{text-align:center;margin:12px 0 0}
-.task-row,.event-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
-.task-row:first-child,.event-row:first-child{border-top:0}
-.task-row label{display:flex;gap:10px;align-items:center;flex:1;min-width:0;cursor:pointer}
-.task-row input{width:18px;height:18px;accent-color:var(--blue);margin:0;flex:none}
+
+/* Tâches et événements */
+.task-row,.event-row{display:flex;align-items:center;gap:12px;padding:11px 12px;margin:0 -12px;border-radius:14px;transition:background .2s}
+.task-row:hover,.event-row:hover{background:var(--track)}
+.task-row+.task-row,.event-row+.event-row{margin-top:2px}
+.task-row label{display:flex;gap:12px;align-items:center;flex:1;min-width:0;cursor:pointer}
+.task-row input,.event-row .event-check{width:20px;height:20px;accent-color:var(--pri);margin:0;flex:none;cursor:pointer}
 .task-text,.event-info{min-width:0;flex:1;overflow-wrap:anywhere}
 .task-text b,.event-info b{font-size:14px;font-weight:600;display:block}
-.task-text small,.event-info small{font-size:11px;color:var(--mute);display:block;margin-top:3px}
-.task-text small.high,.event-info small.overdue{color:var(--pri);font-weight:700}
+.task-text small,.event-info small{display:inline-block;font-size:10.5px;color:var(--mute);margin-top:4px;padding:2px 8px;border-radius:999px;background:var(--track);font-weight:600}
+.task-text small.high,.event-info small.overdue{color:#e5484d;background:color-mix(in srgb,#e5484d 12%,transparent);font-weight:700}
 .task-row input:checked+.task-text b,.event-row.done .event-info b{text-decoration:line-through;color:var(--mute)}
-.calendar-head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 14px}
-#monthLabel{font:500 21px var(--serif);text-transform:capitalize}
-.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
-.calendar-weekdays{text-align:center;font-size:11px;color:var(--mute);margin-bottom:7px}
-.cal-day{aspect-ratio:1.15;min-width:0;position:relative;display:grid;place-items:center;border:1px solid transparent;border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;font-size:13px}
-.cal-day:hover{border-color:var(--line);background:var(--card)}
-.cal-day.today{color:var(--pri);font-weight:700}
-.cal-day.selected{border-color:var(--blue);background:var(--blue-soft)}
-.cal-day.has-event:after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;bottom:4px;background:var(--blue)}
-.cal-day.has-deadline:after{background:var(--pri)}
-.selected-head{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:16px;padding-top:9px;gap:8px}
-.selected-head strong{font-size:13px;text-transform:capitalize}
-.event-row .event-check{width:18px;height:18px;accent-color:var(--blue);margin:0;flex:none}
+
+/* Calendrier */
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px}
+#monthLabel{font:500 22px var(--serif);text-transform:capitalize;letter-spacing:-.02em}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calendar-weekdays{text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.cal-day{aspect-ratio:1.1;min-width:0;position:relative;display:grid;place-items:center;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--ink);cursor:pointer;font-size:13px;font-weight:500;transition:background .2s,border-color .2s,transform .2s var(--ease)}
+.cal-day:hover{background:var(--track);transform:scale(1.06)}
+.cal-day.today{color:var(--pri);font-weight:800;border-color:color-mix(in srgb,var(--pri) 40%,transparent)}
+.cal-day.selected{background:var(--grad-btn);color:#fff;border-color:transparent;box-shadow:0 10px 20px -10px var(--glow)}
+.cal-day.has-event:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;bottom:5px;background:var(--blue)}
+.cal-day.has-deadline:after{background:#e5484d}
+.cal-day.selected:after{background:#fff}
+.selected-head{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);gap:8px}
+.selected-head strong{font-size:13.5px;text-transform:capitalize}
+
 @media(max-width:1000px){.prod-grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.focus-section{padding:16px}.cal-day{aspect-ratio:1;min-height:32px}.calendar-grid{gap:2px}}
+@media(max-width:420px){.cal-day{aspect-ratio:1;min-height:32px;border-radius:9px}.calendar-grid{gap:3px}}

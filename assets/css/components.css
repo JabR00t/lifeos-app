@@ -1,36 +1,76 @@
-/* Éléments interactifs partagés. */
-h2{margin:0 0 17px;font:500 25px/1.2 var(--serif);letter-spacing:-.035em;display:flex;justify-content:space-between;align-items:center;gap:12px}
-h2 button{border:0;background:none;color:var(--pri);font:700 12px var(--sans);cursor:pointer;padding:6px 0;flex:none}
-.btn{border:1px solid var(--pri);background:var(--pri);color:var(--action-text);border-radius:2px;padding:9px 18px;font:600 13px var(--sans);cursor:pointer}
-.btn:hover{filter:brightness(.94)}
+/* LifeOS — Aurora : éléments interactifs partagés (titres, boutons, fenêtres, barres, onglets…). */
+h2{margin:0 0 16px;font:500 24px/1.2 var(--serif);letter-spacing:-.03em;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ink)}
+h2 .meta{font:600 11px var(--sans);letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:var(--track)}
+/* Bouton « + Ajouter » des titres de section */
+h2 button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid color-mix(in srgb,var(--pri) 35%,transparent);border-radius:999px;background:var(--pri-soft);color:var(--pri);font:700 12px var(--sans);cursor:pointer;transition:background .25s,color .25s,transform .2s var(--ease),box-shadow .25s}
+h2 button:hover{background:var(--grad-btn);color:#fff;border-color:transparent;box-shadow:0 10px 22px -10px var(--glow);transform:translateY(-1px)}
+h2 button:active{transform:scale(.95)}
+
+/* Bouton principal : dégradé lumineux avec reflet */
+.btn{position:relative;overflow:hidden;border:0;border-radius:12px;padding:10px 20px;background:var(--grad-btn);color:#fff;font:700 13px var(--sans);letter-spacing:.01em;cursor:pointer;box-shadow:0 10px 24px -12px var(--glow),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s var(--ease),box-shadow .3s,filter .2s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px var(--glow),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn:hover::after{transform:translateX(120%)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
 .sp{flex:1}
-dialog{border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);padding:0;width:min(460px,92vw);max-height:90vh;overflow:auto;font:inherit}
-dialog::backdrop{background:rgba(18,20,17,.65)}
-dialog form,dialog .fm{padding:24px}
-dialog h2{font-size:25px;margin-bottom:10px}
-dialog label{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-top:12px}
-dialog input,dialog select{width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);font:500 14px var(--sans)}
-dialog input[type=range]{padding:0;border:0;background:none;accent-color:var(--blue)}
-dialog output{color:var(--ink);float:right}
-.acts{display:flex;align-items:center;gap:8px;margin-top:22px;flex-wrap:wrap}
-.ghost{border:1px solid transparent;background:none;color:var(--mute);font:600 13px var(--sans);padding:9px 10px;border-radius:2px;cursor:pointer}
-.ghost:hover{border-color:var(--line);color:var(--ink)}
-.ghost.danger{color:var(--pri)}
-.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.ghost{border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px var(--sans);padding:9px 14px;border-radius:12px;cursor:pointer;transition:border-color .2s,color .2s,background .2s,transform .2s var(--ease)}
+.ghost:hover{border-color:color-mix(in srgb,var(--pri) 45%,transparent);color:var(--pri)}
+.ghost:active{transform:scale(.96)}
+.ghost:disabled{opacity:.5;cursor:default}
+.ghost.danger{color:#e5484d;border-color:color-mix(in srgb,#e5484d 30%,transparent)}
+.ghost.danger:hover{background:color-mix(in srgb,#e5484d 10%,transparent);color:#e5484d}
+
+/* Fenêtres modales */
+dialog{border:1px solid var(--glass-border);border-radius:24px;background:var(--card-solid);color:var(--ink);padding:0;width:min(480px,92vw);max-height:90vh;overflow:auto;font:inherit;box-shadow:0 40px 90px -30px rgba(10,8,40,.55)}
+dialog[open]{animation:dlgIn .4s var(--ease)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+dialog::backdrop{background:rgba(10,10,30,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog[open]::backdrop{animation:fadeIn .3s both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+dialog form,dialog .fm{padding:26px;position:relative}
+dialog form::before,dialog .fm::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+dialog h2{font-size:26px;margin-bottom:8px}
+dialog label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-top:14px;letter-spacing:.02em}
+dialog input,dialog select,dialog textarea{width:100%;margin-top:6px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 14px var(--sans);transition:border-color .2s,box-shadow .2s}
+dialog input:focus,dialog select:focus,dialog textarea:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 4px var(--pri-soft)}
+dialog input[type=range]{padding:0;border:0;background:none;accent-color:var(--pri);box-shadow:none}
+dialog output{color:var(--ink);float:right;font-weight:700}
+.acts{display:flex;align-items:center;gap:8px;margin-top:24px;flex-wrap:wrap}
+
+/* Lignes de détail */
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:13.5px}
 .row:first-child{border-top:0}.row span{color:var(--mute)}
-.bar{height:4px;background:var(--track);margin-top:9px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--blue);transition:width .25s}
-.ring{width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--blue) calc(var(--p,0)*1%),var(--track) 0);display:grid;place-items:center;flex:none}
-.ring span{width:74px;height:74px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:600 18px var(--serif)}
-.empty{color:var(--mute);font-size:13px;margin:12px 0}
-.chips{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
-.chip{border:0;border-bottom:2px solid transparent;padding:6px 0 10px;margin-bottom:-1px;font:600 13px var(--sans);background:none;color:var(--mute);cursor:pointer}
-.chip.on{border-bottom-color:var(--pri);color:var(--ink)}
-.tag{display:inline-block;font-size:11px;font-weight:600;color:var(--mute)}
+
+/* Barres de progression : dégradé et reflet animé */
+.bar{position:relative;height:8px;border-radius:999px;background:var(--track);margin-top:10px;overflow:hidden}
+.bar i{position:relative;display:block;height:100%;border-radius:inherit;background:var(--grad);transition:width .8s var(--ease);overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-100%);animation:barShine 2.8s ease-in-out infinite}
+@keyframes barShine{60%,100%{transform:translateX(100%)}}
+
+/* Anneau de progression */
+.ring{width:112px;height:112px;border-radius:50%;background:conic-gradient(from -90deg,var(--pri),var(--blue) calc(var(--p,0)*1%),var(--track) 0);display:grid;place-items:center;flex:none;box-shadow:0 14px 30px -16px var(--glow)}
+.ring span{width:90px;height:90px;border-radius:50%;background:var(--card-solid);display:grid;place-items:center;font:600 22px var(--serif);letter-spacing:-.03em;box-shadow:inset 0 2px 6px rgba(0,0,0,.06)}
+
+.empty{color:var(--mute);font-size:13px;margin:12px 0;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center}
+
+/* Onglets en pilule */
+.chips{display:inline-flex;flex-wrap:wrap;gap:4px;margin-bottom:18px;padding:4px;border-radius:14px;background:var(--track)}
+.chip{border:0;border-radius:10px;padding:7px 14px;font:600 12.5px var(--sans);background:none;color:var(--mute);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.chip:hover{color:var(--ink)}
+.chip.on{background:var(--card-solid);color:var(--ink);box-shadow:0 4px 12px -6px rgba(20,20,60,.3)}
+
+.tag{display:inline-block;font-size:11px;font-weight:700;color:var(--mute)}
 .tag.done{color:var(--blue)}
 .meta{font-size:12px;color:var(--mute)}
-.mini{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:2px;min-width:30px;height:30px;font:inherit;cursor:pointer;flex:none}
-.mini:hover{border-color:var(--pri);color:var(--pri)}
+.mini{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-width:32px;height:32px;font:inherit;font-weight:600;cursor:pointer;flex:none;transition:border-color .2s,color .2s,background .2s,transform .15s}
+.mini:hover{border-color:var(--pri);color:var(--pri);background:var(--pri-soft)}
+.mini:active{transform:scale(.9)}
+.mini:disabled{opacity:.45;cursor:default}
 .rowi{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:13px}
 .rowi:first-child{border-top:0}
 .rowi .tx{min-width:0;overflow-wrap:anywhere}
+
+/* Cases à cocher plus douces */
+input[type=checkbox]{accent-color:var(--pri)}
+select{border-radius:12px}
