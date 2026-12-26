@@ -34,6 +34,7 @@ lifeos-app/
 │   │   └── welcome.css         # splash screen
 │   ├── js/
 │   │   ├── storage.js          # localStorage helper
+│   │   ├── aurora.js           # visual effects only (aurora background, reveal, glow)
 │   │   ├── icons.js            # SVG icon set
 │   │   ├── theme.js            # dark / light toggle
 │   │   ├── nav.js              # sidebar menu
@@ -55,7 +56,7 @@ lifeos-app/
 
 ## Visual design and covers
 
-LifeOS uses an editorial paper-and-ink theme, with Fraunces and Instrument Sans (system fallbacks). Optional ISBNs load covers from Open Library; example books use reference editions. If a cover is missing or offline, a typographic cover remains. The cover service receives the ISBN and normal connection metadata, not reading notes or progress. Reading data stays in localStorage.
+LifeOS uses the "Aurora" theme: an animated aurora background, glass cards, one accent colour per pillar and light/dark modes, with Fraunces and Instrument Sans (system fallbacks). Shared styles live in `tokens.css`, `layout.css` and `components.css`; `aurora.js` only adds visual effects (background, card reveal, pointer glow) and never touches data. Animations respect the system "reduce motion" setting. Optional ISBNs load covers from Open Library; example books use reference editions. If a cover is missing or offline, a typographic cover remains. The cover service receives the ISBN and normal connection metadata, not reading notes or progress. Reading data stays in localStorage.
 
 ## Local data and preferences
 
